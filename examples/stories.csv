@@ -1,0 +1,17 @@
+Issue key,Summary,Description,Labels,Status
+RET-101,Start a return from the order page,"As a customer I can pick items on my order page and start a return. Implements BR-3.",returns,Done
+RET-102,Enforce the 30-day return window,"Block return requests more than 30 days after delivery. Show the deadline on the order page.",returns window,Done
+RET-103,Email a prepaid return label,"Generate a carrier label and email it to the customer once the return is approved.",returns labels,Done
+RET-104,Block returns of final sale items,"Final sale items show as not returnable. Covers BR-2.",returns,Done
+RET-110,Refund to original payment method,"Send the refund to the card or wallet used at checkout within 10 business days of receipt at the warehouse.",refunds payments,Done
+RET-111,Store credit with 10% bonus,"Offer store credit as an alternative to a refund and add a 10% bonus to the credit balance.",refunds credit,Done
+RET-112,Refund shipping fees for damaged items,"Refund the shipping fee when the customer reports the item arrived damaged or wrong. BR-6",refunds,In Progress
+RET-120,Exchange for another size or colour,"Customer swaps an item for another size or colour of the same product. BR-7",exchanges,Done
+RET-121,Ship exchanges on carrier scan,"Release the replacement when the carrier scans the return parcel.",exchanges,To Do
+RET-130,Return received email,"Email the customer when the warehouse receives the return.",notifications,Done
+RET-131,Refund issued email,"Email the customer when the refund has been issued, with the amount and payment method.",notifications refunds,Done
+RET-132,Return status in support console,"Support agents see the status of each return in the support console. BR-10",support,In Progress
+RET-140,Daily refunds export for finance,"Nightly CSV export of refunds issued by payment method for the finance team.",reporting finance,Done
+RET-150,Order history page redesign,"Refresh the order history page layout and pagination.",web,To Do
+RET-151,Saved addresses on checkout,"Customers can pick a saved shipping address at checkout.",checkout,Done
+RET-152,Gift wrap option,"Offer gift wrapping at checkout for a fee.",checkout,To Do

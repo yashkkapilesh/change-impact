@@ -1,0 +1,26 @@
+# .github/workflows/change-impact.yml: comment the blast radius of every BRD change.
+name: Change impact
+on:
+  pull_request:
+    paths: ["docs/brd.md"]
+permissions:
+  contents: read
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Old version of the BRD from the base branch
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git show "origin/$BASE:docs/brd.md" > /tmp/brd-old.md
+      - uses: yashkkapilesh/change-impact@v0.1.0   # pin to a commit SHA in production
+        with:
+          old: /tmp/brd-old.md
+          new: docs/brd.md
+          stories: exports/jira.csv
+          tests: tests
+          api: openapi.yaml
+          max-blast: "45"

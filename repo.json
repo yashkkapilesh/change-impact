@@ -1,0 +1,6 @@
+{
+  "name": "change-impact",
+  "description": "Diff two versions of a BRD or PRD and see which Jira/Linear stories, tests and API endpoints the change reaches. Sentence-level diff, ID and TF-IDF linking, stale-value detection, blast radius, a seismic ripple map. Local, deterministic, stdlib Python.",
+  "topics": ["product-management", "business-analysis", "requirements", "impact-analysis", "change-management", "traceability", "brd", "prd", "cli", "python", "openapi", "gherkin"],
+  "homepage": ""
+}

@@ -1,0 +1,25 @@
+name: New source or linking rule
+description: Propose an artifact source (a CSV export, a test framework, a route style) or a linking rule
+labels: ["source"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind?
+      options: [Story export, Test framework, API / route style, Linking rule, Document format]
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: A small made-up sample
+      description: "A header row and two rows, a test file with two tests, or two routes."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should change-impact find in it?
+    validations:
+      required: true

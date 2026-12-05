@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Returns API
+  version: 1.3.0
+paths:
+  /orders/{orderId}/returns:
+    post:
+      operationId: createReturn
+      summary: Start a return for items in an order
+      description: Checks the return window and final sale flags, then emails a prepaid label.
+      tags: [returns]
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                reason:
+                  type: string
+    get:
+      operationId: listReturns
+      summary: List returns for an order
+      tags: [returns]
+  /returns/{returnId}:
+    get:
+      operationId: getReturn
+      summary: Return status
+      description: Status of a return as shown to customers and support agents.
+      tags: [returns]
+  /returns/{returnId}/label:
+    post:
+      operationId: issueLabel
+      summary: Issue a prepaid shipping label
+      tags: [returns, labels]
+  /refunds:
+    post:
+      operationId: createRefund
+      summary: Issue a refund to the original payment method
+      description: Called when the warehouse receives the item. Refunds within 10 business days.
+      tags: [refunds]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                returnId:
+                  type: string
+                amount:
+                  type: number
+                paymentMethod:
+                  type: string
+  /store-credit:
+    post:
+      operationId: issueStoreCredit
+      summary: Issue store credit with bonus instead of a refund
+      tags: [refunds, credit]
+  /exchanges:
+    post:
+      operationId: createExchange
+      summary: Exchange an item for another size or colour
+      tags: [exchanges]
+  /reports/refunds/daily:
+    get:
+      operationId: dailyRefundExport
+      summary: Daily export of refunds by payment method
+      tags: [reporting]
+  /addresses:
+    get:
+      operationId: listAddresses
+      summary: Saved shipping addresses
+      tags: [checkout]

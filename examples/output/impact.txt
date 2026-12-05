@@ -1,0 +1,72 @@
+change-impact  brd-v1.md -> brd-v2.md
+
+6 requirement changes reach 25 of 38 items
+16 direct and 9 likely across 8 stories, 10 tests and 7 endpoints. 7 still quote
+a value the new version changed.
+
+  Blast radius                40 of 100  (wide)
+  Direct / likely / possible  16 / 9 / 0
+  Stale values                7
+  Uncovered changes           0
+  Items mapped                38
+
+What changed
+
+  BR-1    changed, size 90, reaches 9 items
+          BR-1 Customers can return any item within 14 days of delivery.
+          30 days → 14 days
+  BR-12   added, size 70, reaches 10 items
+          BR-12 Returns of orders over $500 must pass a fraud review before a
+          label is issued.
+          new requirement
+  BR-5    removed, size 100, reaches 4 items
+          BR-5 Customers may choose store credit instead of a refund, with a 10%
+          bonus on the credit.
+          requirement removed
+  BR-4    changed, size 90, reaches 8 items
+          BR-4 Refunds go back to the original payment method within 5 business
+          days of the warehouse receiving the item.
+          10 business days → 5 business days
+  BR-13   added, size 70, reaches 2 items
+          BR-13 Partial refunds are allowed when only some items of an order
+          come back, prorated by item price.
+          new requirement
+  BR-10   changed, size 80, reaches 4 items
+          BR-10 Support agents must see the return status and the fraud review
+          outcome in the support console.
+          wording changed; should → must
+
+What it reaches
+
+  Ring      Impact  Kind     Item
+  direct        95  test     Return rejected after the window
+  direct        93  endpoint POST /refunds (stale)
+  direct        93  test     Return accepted inside the 30-day window (stale)
+  direct        91  test     Refund to the original card (stale)
+  direct        90  story    RET-111 Store credit with 10% bonus (stale)
+  direct        90  test     Customer chooses store credit (stale)
+  direct        86  story    RET-102 Enforce the 30-day return window (stale)
+  direct        85  endpoint POST /store-credit
+  direct        81  story    RET-110 Refund to original payment method (stale)
+  direct        80  story    RET-132 Return status in support console
+  direct        71  endpoint GET /returns/{returnId}
+  direct        65  test     test store credit bonus is ten percent
+  direct        64  test     shows the return status for an order
+  direct        54  endpoint POST /orders/{orderId}/returns
+  direct        54  story    RET-130 Return received email
+  direct        51  story    RET-131 Refund issued email
+  likely        48  endpoint POST /returns/{returnId}/label
+  likely        39  test     test refund full order amount
+  likely        33  test     Final sale item cannot be returned
+  likely        33  test     test daily refund export groups by payment method
+  and 5 more (see --format html or json)
+
+Still quoting the old rule
+
+  POST /refunds: says 10 business days
+  features/returns.feature:5: says 30 days
+  features/refunds.feature:3: says 10 business days
+  RET-111: says 10%
+  features/refunds.feature:8: says 10%
+  RET-102: says 30 days
+  RET-110: says 10 business days

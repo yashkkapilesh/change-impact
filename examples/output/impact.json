@@ -1,0 +1,902 @@
+{
+  "tool": "change-impact",
+  "version": "0.1.0",
+  "finding": "6 requirement changes reach 25 of 38 items",
+  "hero": "25 of 38",
+  "context": "16 direct and 9 likely across 8 stories, 10 tests and 7 endpoints. 7 still quote a value the new version changed.",
+  "old": "brd-v1.md",
+  "new": "brd-v2.md",
+  "sources": {
+    "stories": [
+      "stories.csv"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "api": [
+      "openapi.yaml"
+    ]
+  },
+  "settings": {
+    "min_impact": 0.1,
+    "lexical_threshold": 0.18,
+    "trace_edges": 0
+  },
+  "blast_radius": 40,
+  "rating": "wide",
+  "counts": {
+    "items": 38,
+    "reached": 25,
+    "direct": 16,
+    "likely": 9,
+    "possible": 0,
+    "stale": 7,
+    "uncovered_changes": 0
+  },
+  "changes": [
+    {
+      "id": "C1",
+      "kind": "removed",
+      "section": "Returns and refunds: business requirements",
+      "requirement_ids": [],
+      "old": "Version 1.3, approved for the spring release.",
+      "new": "",
+      "old_line": 9,
+      "new_line": 0,
+      "magnitude": 0.3,
+      "similarity": 0.0,
+      "numbers": [],
+      "modal": null,
+      "prose": true,
+      "reasons": [
+        "context prose, not a requirement"
+      ],
+      "reach": 0
+    },
+    {
+      "id": "C2",
+      "kind": "added",
+      "section": "Returns and refunds: business requirements",
+      "requirement_ids": [
+        "CR-42"
+      ],
+      "old": "",
+      "new": "Version 2.0, change request CR-42 (return fraud and margin).",
+      "old_line": 0,
+      "new_line": 9,
+      "magnitude": 0.21,
+      "similarity": 0.0,
+      "numbers": [],
+      "modal": null,
+      "prose": true,
+      "reasons": [
+        "context prose, not a requirement"
+      ],
+      "reach": 0
+    },
+    {
+      "id": "C3",
+      "kind": "modified",
+      "section": "Returns and refunds: business requirements > 2. Return window",
+      "requirement_ids": [
+        "BR-1"
+      ],
+      "old": "BR-1 Customers can return any item within 30 days of delivery.",
+      "new": "BR-1 Customers can return any item within 14 days of delivery.",
+      "old_line": 18,
+      "new_line": 18,
+      "magnitude": 0.9,
+      "similarity": 0.9091,
+      "numbers": [
+        [
+          "30 days",
+          "14 days"
+        ]
+      ],
+      "modal": null,
+      "prose": false,
+      "reasons": [
+        "30 days → 14 days"
+      ],
+      "reach": 9
+    },
+    {
+      "id": "C4",
+      "kind": "added",
+      "section": "Returns and refunds: business requirements > 2. Return window",
+      "requirement_ids": [
+        "BR-12"
+      ],
+      "old": "",
+      "new": "BR-12 Returns of orders over $500 must pass a fraud review before a label is issued.",
+      "old_line": 0,
+      "new_line": 21,
+      "magnitude": 0.7,
+      "similarity": 0.0,
+      "numbers": [
+        [
+          "",
+          "$500"
+        ]
+      ],
+      "modal": null,
+      "prose": false,
+      "reasons": [
+        "new requirement"
+      ],
+      "reach": 10
+    },
+    {
+      "id": "C5",
+      "kind": "removed",
+      "section": "Returns and refunds: business requirements > 3. Refunds",
+      "requirement_ids": [
+        "BR-5"
+      ],
+      "old": "BR-5 Customers may choose store credit instead of a refund, with a 10% bonus on the credit.",
+      "new": "",
+      "old_line": 25,
+      "new_line": 0,
+      "magnitude": 1.0,
+      "similarity": 0.0,
+      "numbers": [
+        [
+          "10%",
+          ""
+        ]
+      ],
+      "modal": null,
+      "prose": false,
+      "reasons": [
+        "requirement removed"
+      ],
+      "reach": 4
+    },
+    {
+      "id": "C6",
+      "kind": "modified",
+      "section": "Returns and refunds: business requirements > 3. Refunds",
+      "requirement_ids": [
+        "BR-4"
+      ],
+      "old": "BR-4 Refunds go back to the original payment method within 10 business days of the warehouse receiving the item.",
+      "new": "BR-4 Refunds go back to the original payment method within 5 business days of the warehouse receiving the item.",
+      "old_line": 24,
+      "new_line": 25,
+      "magnitude": 0.9,
+      "similarity": 0.9474,
+      "numbers": [
+        [
+          "10 business days",
+          "5 business days"
+        ]
+      ],
+      "modal": null,
+      "prose": false,
+      "reasons": [
+        "10 business days → 5 business days"
+      ],
+      "reach": 8
+    },
+    {
+      "id": "C7",
+      "kind": "added",
+      "section": "Returns and refunds: business requirements > 3. Refunds",
+      "requirement_ids": [
+        "BR-13"
+      ],
+      "old": "",
+      "new": "BR-13 Partial refunds are allowed when only some items of an order come back, prorated by item price.",
+      "old_line": 0,
+      "new_line": 27,
+      "magnitude": 0.7,
+      "similarity": 0.0,
+      "numbers": [],
+      "modal": null,
+      "prose": false,
+      "reasons": [
+        "new requirement"
+      ],
+      "reach": 2
+    },
+    {
+      "id": "C8",
+      "kind": "modified",
+      "section": "Returns and refunds: business requirements > 5. Notifications",
+      "requirement_ids": [
+        "BR-10"
+      ],
+      "old": "BR-10 Support agents should see the return status in the support console.",
+      "new": "BR-10 Support agents must see the return status and the fraud review outcome in the support console.",
+      "old_line": 36,
+      "new_line": 37,
+      "magnitude": 0.8,
+      "similarity": 0.7586,
+      "numbers": [],
+      "modal": [
+        "should",
+        "must"
+      ],
+      "prose": false,
+      "reasons": [
+        "wording changed",
+        "should → must"
+      ],
+      "reach": 4
+    }
+  ],
+  "impacts": [
+    {
+      "kind": "test",
+      "key": "features/returns.feature:12",
+      "title": "Return rejected after the window",
+      "source": "features/returns.feature",
+      "line": 12,
+      "status": "",
+      "impact": 0.9458,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C3",
+          "method": "id",
+          "strength": 1.0,
+          "impact": 0.9,
+          "evidence": "cites BR-1"
+        },
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.4044,
+          "impact": 0.2831,
+          "evidence": "shares window, returns, orders (0.24)"
+        },
+        {
+          "change": "C8",
+          "method": "lexical",
+          "strength": 0.3044,
+          "impact": 0.2435,
+          "evidence": "shares see, returns (0.18)"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "POST /refunds",
+      "title": "Issue a refund to the original payment method",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.932,
+      "ring": 1,
+      "stale_values": [
+        "10 business days"
+      ],
+      "links": [
+        {
+          "change": "C6",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.81,
+          "evidence": "still says 10 business days"
+        },
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.4497,
+          "impact": 0.4047,
+          "evidence": "shares days, refunds, item, business (0.27)"
+        },
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3366,
+          "impact": 0.2356,
+          "evidence": "shares issued, refunds, business, returns (0.20)"
+        },
+        {
+          "change": "C7",
+          "method": "lexical",
+          "strength": 0.3044,
+          "impact": 0.2131,
+          "evidence": "shares refunds, item, business, returns (0.18)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "features/returns.feature:5",
+      "title": "Return accepted inside the 30-day window",
+      "source": "features/returns.feature",
+      "line": 5,
+      "status": "",
+      "impact": 0.926,
+      "ring": 1,
+      "stale_values": [
+        "30 days"
+      ],
+      "links": [
+        {
+          "change": "C3",
+          "method": "id",
+          "strength": 1.0,
+          "impact": 0.9,
+          "evidence": "cites BR-1"
+        },
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3719,
+          "impact": 0.2603,
+          "evidence": "shares returns, window, label, orders (0.22)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "features/refunds.feature:3",
+      "title": "Refund to the original card",
+      "source": "features/refunds.feature",
+      "line": 3,
+      "status": "",
+      "impact": 0.9119,
+      "ring": 1,
+      "stale_values": [
+        "10 business days"
+      ],
+      "links": [
+        {
+          "change": "C6",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.81,
+          "evidence": "still says 10 business days"
+        },
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.4588,
+          "impact": 0.4129,
+          "evidence": "shares days, item, refunds, business (0.28)"
+        },
+        {
+          "change": "C7",
+          "method": "lexical",
+          "strength": 0.3007,
+          "impact": 0.2105,
+          "evidence": "shares refunds, item, business, returns (0.18)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-111",
+      "title": "Store credit with 10% bonus",
+      "source": "stories.csv",
+      "line": 7,
+      "status": "Done",
+      "impact": 0.9,
+      "ring": 1,
+      "stale_values": [
+        "10%"
+      ],
+      "links": [
+        {
+          "change": "C5",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.9,
+          "evidence": "still says 10%"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "features/refunds.feature:8",
+      "title": "Customer chooses store credit",
+      "source": "features/refunds.feature",
+      "line": 8,
+      "status": "",
+      "impact": 0.9,
+      "ring": 1,
+      "stale_values": [
+        "10%"
+      ],
+      "links": [
+        {
+          "change": "C5",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.9,
+          "evidence": "still says 10%"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-102",
+      "title": "Enforce the 30-day return window",
+      "source": "stories.csv",
+      "line": 3,
+      "status": "Done",
+      "impact": 0.8586,
+      "ring": 1,
+      "stale_values": [
+        "30 days"
+      ],
+      "links": [
+        {
+          "change": "C3",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.81,
+          "evidence": "still says 30 days"
+        },
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3657,
+          "impact": 0.256,
+          "evidence": "shares window, returns, orders (0.22)"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "POST /store-credit",
+      "title": "Issue store credit with bonus instead of a refund",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.85,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C5",
+          "method": "lexical",
+          "strength": 0.85,
+          "impact": 0.85,
+          "evidence": "shares credit, store, instead, bonus (0.71)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-110",
+      "title": "Refund to original payment method",
+      "source": "stories.csv",
+      "line": 6,
+      "status": "Done",
+      "impact": 0.81,
+      "ring": 1,
+      "stale_values": [
+        "10 business days"
+      ],
+      "links": [
+        {
+          "change": "C6",
+          "method": "value",
+          "strength": 0.9,
+          "impact": 0.81,
+          "evidence": "still says 10 business days"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-132",
+      "title": "Return status in support console",
+      "source": "stories.csv",
+      "line": 13,
+      "status": "In Progress",
+      "impact": 0.8,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C8",
+          "method": "id",
+          "strength": 1.0,
+          "impact": 0.8,
+          "evidence": "cites BR-10"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "GET /returns/{returnId}",
+      "title": "Return status",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.7079,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C8",
+          "method": "lexical",
+          "strength": 0.7476,
+          "impact": 0.5981,
+          "evidence": "shares status, agents, returns (0.45)"
+        },
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.3034,
+          "impact": 0.2731,
+          "evidence": "shares returns, customers (0.18)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "unit/test_refunds.py::test_store_credit_bonus_is_ten_percent",
+      "title": "test_store_credit_bonus_is_ten_percent",
+      "source": "unit/test_refunds.py",
+      "line": 14,
+      "status": "",
+      "impact": 0.6538,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C5",
+          "method": "lexical",
+          "strength": 0.6538,
+          "impact": 0.6538,
+          "evidence": "shares credit, store, bonus (0.39)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "unit/support-console.spec.js::shows the return status for an order",
+      "title": "shows the return status for an order",
+      "source": "unit/support-console.spec.js",
+      "line": 2,
+      "status": "",
+      "impact": 0.64,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C8",
+          "method": "via-story",
+          "strength": 0.8,
+          "impact": 0.64,
+          "evidence": "tests story RET-132"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "POST /orders/{orderId}/returns",
+      "title": "Start a return for items in an order",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.5391,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.4724,
+          "impact": 0.3307,
+          "evidence": "shares orders, returns, window, label (0.28)"
+        },
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.346,
+          "impact": 0.3114,
+          "evidence": "shares returns, item, window (0.21)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-130",
+      "title": "Return received email",
+      "source": "stories.csv",
+      "line": 11,
+      "status": "Done",
+      "impact": 0.5386,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C6",
+          "method": "lexical",
+          "strength": 0.5984,
+          "impact": 0.5386,
+          "evidence": "shares receiving, warehouse, returns (0.36)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-131",
+      "title": "Refund issued email",
+      "source": "stories.csv",
+      "line": 12,
+      "status": "Done",
+      "impact": 0.5054,
+      "ring": 1,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C6",
+          "method": "lexical",
+          "strength": 0.3916,
+          "impact": 0.3525,
+          "evidence": "shares refunds, payment, method (0.23)"
+        },
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3374,
+          "impact": 0.2362,
+          "evidence": "shares issued, refunds (0.20)"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "POST /returns/{returnId}/label",
+      "title": "Issue a prepaid shipping label",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.4804,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.6862,
+          "impact": 0.4804,
+          "evidence": "shares label, issued, returns (0.41)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "unit/test_refunds.py::test_refund_full_order_amount",
+      "title": "test_refund_full_order_amount",
+      "source": "unit/test_refunds.py",
+      "line": 4,
+      "status": "",
+      "impact": 0.3942,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C6",
+          "method": "lexical",
+          "strength": 0.438,
+          "impact": 0.3942,
+          "evidence": "shares original, refunds, payment, method (0.26)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "features/returns.feature:17",
+      "title": "Final sale item cannot be returned",
+      "source": "features/returns.feature",
+      "line": 17,
+      "status": "",
+      "impact": 0.3332,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.3702,
+          "impact": 0.3332,
+          "evidence": "shares item, returns, customers (0.22)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "unit/test_refunds.py::test_daily_refund_export_groups_by_payment_method",
+      "title": "test_daily_refund_export_groups_by_payment_method",
+      "source": "unit/test_refunds.py",
+      "line": 18,
+      "status": "",
+      "impact": 0.3272,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C6",
+          "method": "lexical",
+          "strength": 0.3635,
+          "impact": 0.3272,
+          "evidence": "shares payment, method, refunds (0.22)"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "GET /reports/refunds/daily",
+      "title": "Daily export of refunds by payment method",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.3065,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C6",
+          "method": "lexical",
+          "strength": 0.3406,
+          "impact": 0.3065,
+          "evidence": "shares refunds, payment, method (0.20)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-101",
+      "title": "Start a return from the order page",
+      "source": "stories.csv",
+      "line": 2,
+      "status": "Done",
+      "impact": 0.2859,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C3",
+          "method": "lexical",
+          "strength": 0.3177,
+          "impact": 0.2859,
+          "evidence": "shares returns, customers, item (0.19)"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "key": "RET-103",
+      "title": "Email a prepaid return label",
+      "source": "stories.csv",
+      "line": 4,
+      "status": "Done",
+      "impact": 0.276,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3943,
+          "impact": 0.276,
+          "evidence": "shares label, returns (0.24)"
+        }
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "key": "GET /orders/{orderId}/returns",
+      "title": "List returns for an order",
+      "source": "openapi.yaml",
+      "line": 0,
+      "status": "",
+      "impact": 0.2562,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.366,
+          "impact": 0.2562,
+          "evidence": "shares orders, returns (0.22)"
+        }
+      ]
+    },
+    {
+      "kind": "test",
+      "key": "features/refunds.feature:13",
+      "title": "Refund issued email",
+      "source": "features/refunds.feature",
+      "line": 13,
+      "status": "",
+      "impact": 0.2511,
+      "ring": 2,
+      "stale_values": [],
+      "links": [
+        {
+          "change": "C4",
+          "method": "lexical",
+          "strength": 0.3587,
+          "impact": 0.2511,
+          "evidence": "shares issued, refunds (0.22)"
+        }
+      ]
+    }
+  ],
+  "uncovered_changes": [],
+  "unaffected": [
+    {
+      "kind": "story",
+      "key": "RET-104",
+      "title": "Block returns of final sale items"
+    },
+    {
+      "kind": "story",
+      "key": "RET-112",
+      "title": "Refund shipping fees for damaged items"
+    },
+    {
+      "kind": "story",
+      "key": "RET-120",
+      "title": "Exchange for another size or colour"
+    },
+    {
+      "kind": "story",
+      "key": "RET-121",
+      "title": "Ship exchanges on carrier scan"
+    },
+    {
+      "kind": "story",
+      "key": "RET-140",
+      "title": "Daily refunds export for finance"
+    },
+    {
+      "kind": "story",
+      "key": "RET-150",
+      "title": "Order history page redesign"
+    },
+    {
+      "kind": "story",
+      "key": "RET-151",
+      "title": "Saved addresses on checkout"
+    },
+    {
+      "kind": "story",
+      "key": "RET-152",
+      "title": "Gift wrap option"
+    },
+    {
+      "kind": "test",
+      "key": "features/returns.feature:22",
+      "title": "Exchange for a different size"
+    },
+    {
+      "kind": "test",
+      "key": "unit/support-console.spec.js::searches orders by email",
+      "title": "searches orders by email"
+    },
+    {
+      "kind": "test",
+      "key": "unit/test_refunds.py::test_shipping_fee_refunded_when_damaged",
+      "title": "test_shipping_fee_refunded_when_damaged"
+    },
+    {
+      "kind": "endpoint",
+      "key": "POST /exchanges",
+      "title": "Exchange an item for another size or colour"
+    },
+    {
+      "kind": "endpoint",
+      "key": "GET /addresses",
+      "title": "Saved shipping addresses"
+    }
+  ],
+  "warnings": [],
+  "badge": {
+    "url": "https://img.shields.io/badge/change%20impact-25%20of%2038%20items%20%C2%B7%20blast%2040-orange",
+    "markdown": "![change impact: 25 of 38 items · blast 40](https://img.shields.io/badge/change%20impact-25%20of%2038%20items%20%C2%B7%20blast%2040-orange)"
+  },
+  "llm": null
+}

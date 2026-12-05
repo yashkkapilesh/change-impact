@@ -1,0 +1,87 @@
+name: change-impact
+description: Diff two versions of a BRD/PRD and map the blast radius onto stories, tests and API endpoints
+author: yashkkapilesh
+branding:
+  icon: activity
+  color: green
+inputs:
+  old:
+    description: Path to the old version of the document
+    required: true
+  new:
+    description: Path to the new version of the document
+    required: true
+  stories:
+    description: Jira or Linear CSV export (optional)
+    required: false
+    default: ""
+  tests:
+    description: Test folder or file (optional)
+    required: false
+    default: ""
+  api:
+    description: OpenAPI file or source folder to scan for routes (optional)
+    required: false
+    default: ""
+  max-blast:
+    description: Fail if the blast radius (0-100) is above this value (empty = no gate)
+    required: false
+    default: ""
+  fail-on-uncovered:
+    description: Fail if a change reaches no story, test or endpoint
+    required: false
+    default: "false"
+  out-dir:
+    description: Where to write the HTML, Markdown, JSON, SVG card and badge
+    required: false
+    default: change-impact-report
+  python-version:
+    description: Python version to use
+    required: false
+    default: "3.12"
+outputs:
+  blast-radius:
+    description: Blast radius, 0 to 100
+    value: ${{ steps.run.outputs.blast }}
+  reached:
+    description: Number of items reached
+    value: ${{ steps.run.outputs.reached }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install change-impact from this action's checkout
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Run
+      id: run
+      shell: bash
+      env:
+        CI_OLD: ${{ inputs.old }}
+        CI_NEW: ${{ inputs.new }}
+        CI_STORIES: ${{ inputs.stories }}
+        CI_TESTS: ${{ inputs.tests }}
+        CI_API: ${{ inputs.api }}
+        CI_MAX: ${{ inputs.max-blast }}
+        CI_UNCOVERED: ${{ inputs.fail-on-uncovered }}
+        CI_DIR: ${{ inputs.out-dir }}
+      run: |
+        set -euo pipefail
+        set -f
+        args=("$CI_OLD" "$CI_NEW" --out-dir "$CI_DIR" --summary "$GITHUB_STEP_SUMMARY" -q --no-color)
+        if [ -n "$CI_STORIES" ]; then args+=(--stories "$CI_STORIES"); fi
+        if [ -n "$CI_TESTS" ]; then args+=(--tests "$CI_TESTS"); fi
+        if [ -n "$CI_API" ]; then args+=(--api "$CI_API"); fi
+        if [ -n "$CI_MAX" ]; then args+=(--max-blast "$CI_MAX"); fi
+        if [ "$CI_UNCOVERED" = "true" ]; then args+=(--fail-on-uncovered); fi
+        status=0
+        change-impact "${args[@]}" || status=$?
+        python - "$CI_DIR/impact.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        d = json.load(open(sys.argv[1], encoding="utf-8"))
+        print(f"blast={d['blast_radius']}")
+        print(f"reached={d['counts']['reached']}")
+        PY
+        exit "$status"
