@@ -1,0 +1,17 @@
+{
+  "id": "change-impact",
+  "title": "Change Impact",
+  "category": "requirements-specs",
+  "summary": "Know what a requirement change reaches.",
+  "useCase": "Compare two BRD or PRD versions and trace their changes into supplied user stories, tests and API descriptions; inspect direct or likely links and stale values.",
+  "output": "A blast-radius report, evidence-linked affected items, stale-value findings, JSON and a seismic ripple share card.",
+  "platform": "Python CLI + report",
+  "type": "tool",
+  "rank": -51,
+  "helpers": [],
+  "image": "assets/tools/change-impact-900.webp",
+  "imageAlt": "Conceptual editorial cover for Change Impact.",
+  "repository": "https://github.com/yashkkapilesh/change-impact",
+  "download": "downloads/tools/change-impact-source.zip",
+  "page": "resources/change-impact.html"
+}

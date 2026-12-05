@@ -32,6 +32,7 @@ from .common import (
     real_changes,
     short_key,
 )
+from .presentation import enhance_report
 from .ripple import ripple
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
@@ -428,6 +429,7 @@ def _method(report: Report) -> str:
                                            for k, v in items) + "</dl>"
 
 
+@enhance_report
 def render_html(report: Report) -> str:
     sections = []
     sections.append(
